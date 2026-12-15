@@ -1,0 +1,69 @@
+﻿@model IEnumerable<PROJECT.Models.MeetingTypeModel>
+
+<div class="pagetitle d-flex justify-content-between align-items-center mb-3">
+
+    <h1 class="m-0">Meeting Type Table</h1>
+
+    <a asp-controller="MeetingType"
+           asp-action="MeetingTypeAddEdit"
+           class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add
+    </a>
+
+</div>
+
+<div class="mb-3">
+    <form asp-action="MeetingTypeList" method="get" class="d-flex">
+
+        <input type="text"
+               name="SearchText"
+               value="@ViewBag.SearchText"
+               class="form-control me-2"
+               placeholder="Search Meeting Type..." />
+
+        <button type="submit" class="btn btn-primary">Search</button>
+
+        <a asp-action="MeetingTypeList" class="btn btn-secondary ms-2">Reset</a>
+
+    </form>
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Meeting Type Name</th>
+            <th>Remarks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.MeetingTypeName</td>
+                <td>@item.Remarks</td>
+
+                <td>
+
+                    <a asp-action="MeetingTypeAddEdit"
+                       asp-route-id="@item.MeetingTypeID"
+                       class="btn btn-warning btn-sm">Edit</a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.MeetingTypeID"
+                       class="btn btn-danger btn-sm">Delete</a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>
+<a asp-controller="MeetingType" asp-action="ExportToExcel" class="btn btn-success">
+    Export State Data to Excel
+</a>

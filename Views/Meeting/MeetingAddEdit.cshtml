@@ -1,0 +1,131 @@
+﻿@model PROJECT.Models.MeetingModel
+
+<div class="card">
+    <div class="card-body">
+
+        <h5 class="card-title">Meeting Add/Edit</h5>
+
+        <form class="row g-3" asp-action="Create" method="post">
+
+            <input type="hidden" asp-for="MeetingID" />
+
+            <!-- Meeting Date -->
+            <div class="col-12">
+                <label class="form-label">Meeting Date</label>
+                <input asp-for="MeetingDate" type="date" class="form-control" />
+                <span asp-validation-for="MeetingDate" class="text-danger"></span>
+            </div>
+
+            <!-- Venue Dropdown -->
+            <div class="col-12">
+
+                <label class="form-label">Meeting Venue</label>
+
+                <select asp-for="MeetingVenueID"
+                        asp-items="Model.VenueList"
+                        class="form-control">
+
+                    <option value="Select Venue">Select Venue</option>
+
+                </select>
+
+                <span asp-validation-for="MeetingVenueID" class="text-danger"></span>
+
+            </div>
+
+            <!-- Meeting Type -->
+            <div class="col-12">
+
+                <label class="form-label">Meeting Type</label>
+
+                <select asp-for="MeetingTypeID"
+                        asp-items="Model.TypeList"
+                        class="form-control">
+
+                    <option value="Select Venue">Select Meeting Type</option>
+
+                </select>
+
+                <span asp-validation-for="MeetingTypeID" class="text-danger"></span>
+
+            </div>
+
+            <!-- Department -->
+            <div class="col-12">
+
+                <label class="form-label">Department</label>
+
+                <select asp-for="DepartmentID"
+                        asp-items="Model.DepartmentList"
+                        class="form-control">
+
+                    <option value="">Select Department</option>
+
+                </select>
+
+                <span asp-validation-for="DepartmentID" class="text-danger"></span>
+
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+                <label class="form-label">Meeting Description</label>
+                <input asp-for="MeetingDescription" class="form-control" />
+                <span asp-validation-for="MeetingDescription" class="text-danger"></span>
+            </div>
+
+            <!-- Document -->
+            <div class="col-12">
+                <label class="form-label">Document Path</label>
+                <input asp-for="DocumentPath" class="form-control" />
+                <span asp-validation-for="DocumentPath" class="text-danger"></span>
+            </div>
+
+            <!-- Cancelled -->
+            <div class="col-12">
+
+                <label class="form-label">Is Cancelled</label>
+
+                <div class="form-check">
+                    <input asp-for="IsCancelled" type="radio" value="true" class="form-check-input" />
+                    <label class="form-check-label">Yes</label>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="IsCancelled" type="radio" value="false" class="form-check-input" />
+                    <label class="form-check-label">No</label>
+                </div>
+
+            </div>
+
+            <!-- Cancellation Date -->
+            <div class="col-12">
+                <label class="form-label">Cancellation Date</label>
+                <input asp-for="CancellationDateTime" type="date" class="form-control" />
+            </div>
+
+            <!-- Reason -->
+            <div class="col-12">
+                <label class="form-label">Cancellation Reason</label>
+                <input asp-for="CancellationReason" class="form-control" />
+            </div>
+
+            <div class="text-center">
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+
+                <a asp-action="MeetingList"
+                       class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

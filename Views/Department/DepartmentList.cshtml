@@ -1,0 +1,102 @@
+﻿@model IEnumerable<PROJECT.Models.DepartmentModel>
+<div class="pagetitle d-flex justify-content-between align-items-center mb-3">
+    <h1 class="m-0">Department Table</h1>
+
+    <a asp-controller="Department" asp-action="DepartmentAddEdit" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add
+    </a>
+</div>
+
+<!--search -->
+
+<div class="card-body pb-0">
+
+    <form asp-action="DepartmentList" method="get" class="mb-3">
+
+        <div class="row g-2 align-items-center">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="SearchText"
+                       value="@ViewBag.SearchText"
+                       class="form-control"
+                       placeholder="Search Department Name..." />
+            </div>
+
+            <div class="col-auto">
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a asp-action="DepartmentList" class="btn btn-secondary">
+                    Reset
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card shadow-sm border-0">
+                <!-- Card Header -->
+                <div class="card-header bg-white border-0 d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0 fw-semibold">
+                        <i class="bi bi-building me-2 text-primary"></i>
+                        Department List
+                    </h5>
+                </div>
+
+                <div class="card-body p-0">
+                    <!-- Table -->
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0 datatable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Department ID</th>
+                                    <th>Department Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.DepartmentID</td>
+                                            <td>@item.DepartmentName</td>
+                                            <td>
+                                                <a asp-action="DepartmentAddEdit" asp-route-id="@item.DepartmentID" class="btn btn-sm btn-warning">Edit</a>
+                                                <a asp-action="Delete" asp-route-id="@item.DepartmentID" class="btn btn-sm btn-danger">Delete</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="8" class="text-center">No Data Found</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+<a asp-controller="Department" asp-action="ExportToExcel" class="btn btn-success">
+    Export State Data to Excel
+</a>

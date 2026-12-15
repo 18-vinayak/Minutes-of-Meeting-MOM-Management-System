@@ -1,0 +1,54 @@
+﻿@model MeetingMembers
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Meeting-Members Add/Edit</h5>
+
+        <form class="row g-3" asp-action="Save" asp-controller="MeetingMember" method="post">
+
+            <!-- HIDDEN ID -->
+            <input type="hidden" asp-for="MeetingMemberID" />
+
+            <!-- Meeting -->
+            <div class="col-12">
+                <label class="form-label">Meeting</label>
+                <select asp-for="MeetingID" asp-items="ViewBag.MeetingList" class="form-control">
+                    <option value="">Select Meeting</option>
+                </select>
+                <span asp-validation-for="MeetingID" class="text-danger"></span>
+            </div>
+
+            <!-- Staff -->
+            <div class="col-12">
+                <label class="form-label">Staff</label>
+                <select asp-for="StaffID" asp-items="ViewBag.StaffList" class="form-control">
+                    <option value="">Select Staff</option>
+                </select>
+                <span asp-validation-for="StaffID" class="text-danger"></span>
+            </div>
+
+            <!-- Remarks -->
+            <div class="col-12">
+                <label class="form-label">Remarks</label>
+                <input asp-for="Remarks" class="form-control" />
+            </div>
+
+            <!-- IsPresent -->
+            <div class="col-12">
+                <label class="form-label">Is Present</label>
+                <input asp-for="IsPresent" type="checkbox" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <a asp-action="MeetingMemberList" class="btn btn-outline-primary">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

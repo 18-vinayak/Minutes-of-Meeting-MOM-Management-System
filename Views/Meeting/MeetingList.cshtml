@@ -1,0 +1,96 @@
+﻿@model IEnumerable<PROJECT.Models.MeetingModel>
+
+<div class="pagetitle d-flex justify-content-between mb-3">
+    <h1>Meeting Table</h1>
+
+    <a asp-action="MeetingAddEdit" class="btn btn-primary">
+        Add
+    </a>
+</div>
+
+<div class="mb-3">
+    <form asp-action="MeetingList" method="get" class="d-flex">
+
+        <input type="text"
+               name="SearchText"
+               value="@ViewBag.SearchText"
+               class="form-control me-2"
+               placeholder="Search Meeting..." />
+
+        <button type="submit" class="btn btn-primary">Search</button>
+
+        <a asp-action="MeetingList" class="btn btn-secondary ms-2">Reset</a>
+
+    </form>
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Type</th>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Document</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.MeetingID</td>
+
+                    <td>@item.MeetingDate.ToString("dd-MM-yyyy")</td>
+
+                    <td>@item.MeetingVenueName</td>
+
+                    <td>@item.MeetingTypeName</td>
+
+                    <td>@item.DepartmentName</td>
+
+                    <td>@item.MeetingDescription</td>
+
+                    <td>@item.DocumentPath</td>
+
+                    <td>
+
+                        <a asp-action="MeetingAddEdit"
+                               asp-route-id="@item.MeetingID"
+                               class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                               asp-route-id="@item.MeetingID"
+                               class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-center">No Data Found</td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<a asp-controller="Meeting" asp-action="ExportToExcel" class="btn btn-success">
+    Export State Data to Excel
+</a>
